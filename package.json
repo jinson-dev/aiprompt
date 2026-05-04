@@ -1,0 +1,15 @@
+{
+  "name": "pdf-converter",
+  "version": "1.0.0",
+  "description": "PDF conversion using @opendataloader/pdf",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "convert": "npx @opendataloader/pdf"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@opendataloader/pdf": "latest",
+    "dotenv": "^17.4.2"
+  }
+}
