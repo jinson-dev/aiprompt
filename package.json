@@ -1,15 +1,22 @@
 {
-  "name": "pdf-converter",
+  "name": "pdf-converter-api",
   "version": "1.0.0",
-  "description": "PDF conversion using @opendataloader/pdf",
+  "description": "PDF to JSON invoice extraction API",
   "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "start": "node src/index.js",
-    "convert": "npx @opendataloader/pdf"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@opendataloader/pdf": "latest",
-    "dotenv": "^17.4.2"
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "multer": "^2.1.1"
   }
 }

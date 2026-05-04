@@ -1,56 +1,50 @@
-# PDF Converter
+# PDF Invoice Converter API
 
-Convert PDF files to Markdown, JSON, HTML, or text using [@opendataloader/pdf](https://opendataloader.org/docs/quick-start-nodejs).
+Converts PDF invoices to structured JSON using OpenDataLoader + Gemini AI.
+Deploy to Railway — Java 17 + Node 20 included via Dockerfile.
 
-## Prerequisites
+## Endpoints
 
-- **Node.js 20+**
-- **Java 11+** (verify with `java -version`)
+### `POST /api/convert`
+Upload a PDF and receive mapped invoice JSON.
 
-## Setup
+**Request:** `multipart/form-data`, field name: `pdf`
+
+**Response:**
+```json
+{
+  "success": true,
+  "filename": "invoice",
+  "data": [ { ...invoice schema... } ]
+}
+```
+
+### `GET /health`
+Returns `{ "status": "ok" }`
+
+---
+
+## Local Development
 
 ```bash
+cp .env.example .env   # add your GEMINI_API_KEY
 npm install
+npm run dev
 ```
 
-## Usage
-
-### 1. Add your PDF files
-
-Place PDF files in the `input/` folder (or update `INPUT_FILES` in `src/index.js`).
-
-### 2. Run the converter
-
+Test with curl:
 ```bash
-npm start
+curl -X POST http://localhost:3000/api/convert \
+  -F "pdf=@input/file1.pdf"
 ```
 
-Output will be written to the `output/` folder.
+---
 
-### 3. CLI usage (alternative)
+## Deploy to Railway
 
-```bash
-npm run convert -- input/sample.pdf -o output/ -f markdown
-```
-
-## Configuration
-
-Edit `src/index.js` to customize:
-
-- `INPUT_FILES` — files or folders to convert
-- `OUTPUT_DIR` — where to save output
-- `FORMAT` — output format (`markdown`, `json`, `html`, `text`, etc.)
-
-## Available Formats
-
-- `json` — structured JSON output
-- `markdown` — clean Markdown
-- `markdown-with-images` — Markdown with embedded images
-- `html` — HTML output
-- `text` — plain text
-- `pdf` — processed PDF
-
-## Learn More
-
-- [OpenDataLoader Docs](https://opendataloader.org/docs/quick-start-nodejs)
-- [JSON Schema Reference](https://opendataloader.org/docs/json-schema)
+1. Push this repo to GitHub
+2. [railway.app](https://railway.app) → New Project → Deploy from GitHub
+3. Railway auto-detects the `Dockerfile` (Java 17 + Node 20)
+4. Add environment variables:
+   - `GEMINI_API_KEY` = your Gemini API key
+5. Done — Railway gives you a public URL like `https://your-app.railway.app`
